@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Cost of Living: Dubai vs Sharjah vs Abu Dhabi</title>
+<meta name="description" content="Compare monthly living costs between two UAE emirates or areas and see the yearly difference and savings rate.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/compare-cost-of-living-dubai-sharjah-abu-dhabi.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/compare-cost-of-living-dubai-sharjah-abu-dhabi.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/ar-compare-cost-of-living-dubai-sharjah-abu-dhabi.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Sharjah cheaper than Dubai?","acceptedAnswer":{"@type":"Answer","text":"Rent is often lower, but commuting costs can narrow the gap. Compare your own numbers."}},{"@type":"Question","name":"What costs differ most?","acceptedAnswer":{"@type":"Answer","text":"Rent, then transport and school fees."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Monthly Budget Planner</a><a class="lang" href="ar-compare-cost-of-living-dubai-sharjah-abu-dhabi.html">العربية</a></div></header>
+<main class="wrap">
+<h1>Compare Cost of Living Between Two Places</h1>
+<p class="lead">Dubai, Sharjah, Abu Dhabi or any two areas.</p>
+<form id="f" class="card" novalidate>
+  <label for="a">Place A: total monthly cost (AED)</label>
+  <input id="a" name="a" type="number" min="0" step="any" inputmode="decimal" placeholder="9500">
+  <label for="b">Place B: total monthly cost (AED)</label>
+  <input id="b" name="b" type="number" min="0" step="any" inputmode="decimal" placeholder="7000">
+  <label for="s">Monthly take-home pay (AED, optional)</label>
+  <input id="s" name="s" type="number" min="0" step="any" inputmode="decimal" placeholder="12000">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Planning estimates.</strong> Costs vary a lot by area, home and lifestyle. Figures pre-filled on the city pages are illustrative placeholders, not market data: replace them with your own. Nothing here is financial advice.</div>
+<h2>What to include</h2><p>Rent is the biggest gap, but include commuting, fuel, Salik tolls, parking and time. A cheaper home farther away can cost more once travel is counted.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>Is Sharjah cheaper than Dubai?</summary><p>Rent is often lower, but commuting costs can narrow the gap. Compare your own numbers.</p></details>
+<details><summary>What costs differ most?</summary><p>Rent, then transport and school fees.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Budget planner</a></li><li><a href="50-30-20-budget-calculator-uae.html">50/30/20 rule</a></li><li><a href="salary-needed-calculator-uae.html">Salary needed</a></li><li><a href="emergency-fund-calculator-uae.html">Emergency fund</a></li><li><a href="examples.html">Examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-finance-calculators/">UAE loan, credit card and debt calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">UAE traffic fines, black points and Salik calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/">UAE zakat, gold and savings calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-remittance-calculator/">UAE money transfer and exchange rate calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-ramadan-eid-hub/">UAE Ramadan, Eid dates and leave tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-tenancy-ejari-guide/">UAE tenancy notice, Ejari and moving-out tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-job-seeker-toolkit/">UAE job offer, notice period and salary tools</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Monthly Budget Planner · <a href="privacy.html">Privacy</a> · Planning estimates.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var a=parseFloat(f.a.value),b=parseFloat(f.b.value),s=parseFloat(f.s.value)||0;
+if(!(a>0)||!(b>0))return fail("Please enter the monthly cost in both places.");
+var d=Math.abs(a-b);show('<div>Cheaper option</div><div class="big">'+(a<=b?"Place A":"Place B")+'</div><table><tr><td>Monthly difference</td><td>'+money(d)+'</td></tr><tr><td>Yearly difference</td><td>'+money(d*12)+'</td></tr>'+(s>0?'<tr><td>Savings rate at A</td><td>'+((s-a)/s*100).toFixed(1)+'%</td></tr><tr><td>Savings rate at B</td><td>'+((s-b)/s*100).toFixed(1)+'%</td></tr>':'')+'</table><p>Add commute cost and time to your monthly figure for a fair comparison.</p>');
+});
+})();
+</script>
+</body>
+</html>

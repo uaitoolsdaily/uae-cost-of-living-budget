@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency Fund Calculator UAE: How Much and How Long</title>
+<meta name="description" content="Work out your emergency fund target in AED and how many months it takes to build, especially important when residency depends on a job.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/emergency-fund-calculator-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/emergency-fund-calculator-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/ar-emergency-fund-calculator-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How big should an emergency fund be?","acceptedAnswer":{"@type":"Answer","text":"Three to six months of expenses is a common target."}},{"@type":"Question","name":"Where should I keep it?","acceptedAnswer":{"@type":"Answer","text":"Somewhere easy to access, separate from daily spending."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Monthly Budget Planner</a><a class="lang" href="ar-emergency-fund-calculator-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>Emergency Fund Calculator</h1>
+<p class="lead">How much to set aside, and when you will get there.</p>
+<form id="f" class="card" novalidate>
+  <label for="exp">Monthly expenses (AED)</label>
+  <input id="exp" name="exp" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 7000">
+  <label for="mo">Months of cover (3 to 6 is common)</label>
+  <input id="mo" name="mo" type="number" min="0" step="any" inputmode="decimal" placeholder="6" value="6">
+  <label for="cur">Already saved (AED)</label>
+  <input id="cur" name="cur" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <label for="sav">Monthly saving (AED, optional)</label>
+  <input id="sav" name="sav" type="number" min="0" step="any" inputmode="decimal" placeholder="1000" value="">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Planning estimates.</strong> Costs vary a lot by area, home and lifestyle. Figures pre-filled on the city pages are illustrative placeholders, not market data: replace them with your own. Nothing here is financial advice.</div>
+<h2>Why expats need one</h2><p>If your visa is tied to your job, losing it can mean a short time to find work or leave. Many people aim for 3 to 6 months of expenses; some aim higher.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How big should an emergency fund be?</summary><p>Three to six months of expenses is a common target.</p></details>
+<details><summary>Where should I keep it?</summary><p>Somewhere easy to access, separate from daily spending.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Budget planner</a></li><li><a href="50-30-20-budget-calculator-uae.html">50/30/20 rule</a></li><li><a href="salary-needed-calculator-uae.html">Salary needed</a></li><li><a href="emergency-fund-calculator-uae.html">Emergency fund</a></li><li><a href="examples.html">Examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-finance-calculators/">UAE loan, credit card and debt calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">UAE traffic fines, black points and Salik calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/">UAE zakat, gold and savings calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-remittance-calculator/">UAE money transfer and exchange rate calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-ramadan-eid-hub/">UAE Ramadan, Eid dates and leave tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-tenancy-ejari-guide/">UAE tenancy notice, Ejari and moving-out tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-job-seeker-toolkit/">UAE job offer, notice period and salary tools</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Monthly Budget Planner · <a href="privacy.html">Privacy</a> · Planning estimates.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var e=parseFloat(f.exp.value),m=parseFloat(f.mo.value),c=parseFloat(f.cur.value)||0,s=parseFloat(f.sav.value)||0;
+if(!(e>0)||!(m>0))return fail("Please enter monthly expenses and months of cover.");
+var goal=e*m,need=Math.max(goal-c,0);
+show('<div>Emergency fund target</div><div class="big">'+money(goal)+'</div><table><tr><td>Still to save</td><td>'+money(need)+'</td></tr>'+(s>0?'<tr><td>Months to reach it</td><td>'+Math.ceil(need/s)+'</td></tr>':'')+'</table>');
+});
+})();
+</script>
+</body>
+</html>

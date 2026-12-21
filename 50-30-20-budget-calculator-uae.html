@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50/30/20 Budget Calculator in AED for the UAE</title>
+<meta name="description" content="Split your UAE salary with the 50/30/20 rule: needs, wants and savings in AED.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/50-30-20-budget-calculator-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/50-30-20-budget-calculator-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/ar-50-30-20-budget-calculator-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the 50/30/20 rule?","acceptedAnswer":{"@type":"Answer","text":"A simple budget: 50% needs, 30% wants, 20% savings."}},{"@type":"Question","name":"Does it suit the UAE?","acceptedAnswer":{"@type":"Answer","text":"It is a guide. If rent is high, needs may go above 50%."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Monthly Budget Planner</a><a class="lang" href="ar-50-30-20-budget-calculator-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>50/30/20 Budget Calculator</h1>
+<p class="lead">Split your pay into needs, wants and savings.</p>
+<form id="f" class="card" novalidate>
+  <label for="sal">Monthly take-home pay (AED)</label>
+  <input id="sal" name="sal" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 12000">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Planning estimates.</strong> Costs vary a lot by area, home and lifestyle. Figures pre-filled on the city pages are illustrative placeholders, not market data: replace them with your own. Nothing here is financial advice.</div>
+<h2>The rule</h2><p>Put about <strong>50%</strong> of take-home pay to needs (rent, food, transport, bills), <strong>30%</strong> to wants and <strong>20%</strong> to savings or debt repayment. In high-rent cities needs may take more; adjust to fit.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the 50/30/20 rule?</summary><p>A simple budget: 50% needs, 30% wants, 20% savings.</p></details>
+<details><summary>Does it suit the UAE?</summary><p>It is a guide. If rent is high, needs may go above 50%.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Budget planner</a></li><li><a href="50-30-20-budget-calculator-uae.html">50/30/20 rule</a></li><li><a href="salary-needed-calculator-uae.html">Salary needed</a></li><li><a href="emergency-fund-calculator-uae.html">Emergency fund</a></li><li><a href="examples.html">Examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-finance-calculators/">UAE loan, credit card and debt calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">UAE traffic fines, black points and Salik calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/">UAE zakat, gold and savings calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-remittance-calculator/">UAE money transfer and exchange rate calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-ramadan-eid-hub/">UAE Ramadan, Eid dates and leave tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-tenancy-ejari-guide/">UAE tenancy notice, Ejari and moving-out tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-job-seeker-toolkit/">UAE job offer, notice period and salary tools</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Monthly Budget Planner · <a href="privacy.html">Privacy</a> · Planning estimates.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var s=parseFloat(f.sal.value);if(!(s>0))return fail("Please enter your monthly take-home pay.");
+show('<div>Monthly split</div><table><tr><td>Needs (50%)</td><td>'+money(s*0.5)+'</td></tr><tr><td>Wants (30%)</td><td>'+money(s*0.3)+'</td></tr><tr><td>Savings and debt (20%)</td><td>'+money(s*0.2)+'</td></tr><tr><td>Savings per year</td><td>'+money(s*0.2*12)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>
