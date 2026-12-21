@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://uaitoolsdaily.github.io/uae-cost-of-living-budget/sitemap.xml

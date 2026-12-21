@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much Salary Do I Need in the UAE? Expenses Plus Savings</title>
+<meta name="description" content="Calculate the take-home salary you need in the UAE to cover your expenses and still hit a savings target.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/salary-needed-calculator-uae.html">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/salary-needed-calculator-uae.html">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-cost-of-living-budget/ar-salary-needed-calculator-uae.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I know what salary I need?","acceptedAnswer":{"@type":"Answer","text":"Add up monthly expenses, choose a savings rate and divide expenses by one minus that rate."}},{"@type":"Question","name":"Is this gross or net?","acceptedAnswer":{"@type":"Answer","text":"Take-home (net) pay, since the UAE has no personal income tax."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Monthly Budget Planner</a><a class="lang" href="ar-salary-needed-calculator-uae.html">العربية</a></div></header>
+<main class="wrap">
+<h1>Salary Needed Calculator</h1>
+<p class="lead">From your expenses to the pay you need.</p>
+<form id="f" class="card" novalidate>
+  <label for="exp">Monthly expenses (AED)</label>
+  <input id="exp" name="exp" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 8000">
+  <label for="pct">Savings target (% of pay)</label>
+  <input id="pct" name="pct" type="number" min="0" step="any" inputmode="decimal" placeholder="20" value="20">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Planning estimates.</strong> Costs vary a lot by area, home and lifestyle. Figures pre-filled on the city pages are illustrative placeholders, not market data: replace them with your own. Nothing here is financial advice.</div>
+<h2>How it is worked out</h2><p>Pay needed = expenses divided by (1 minus the savings rate). With AED 8,000 of expenses and a 20% savings target you need AED 10,000 of take-home pay.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>How do I know what salary I need?</summary><p>Add up monthly expenses, choose a savings rate and divide expenses by one minus that rate.</p></details>
+<details><summary>Is this gross or net?</summary><p>Take-home (net) pay, since the UAE has no personal income tax.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Budget planner</a></li><li><a href="50-30-20-budget-calculator-uae.html">50/30/20 rule</a></li><li><a href="salary-needed-calculator-uae.html">Salary needed</a></li><li><a href="emergency-fund-calculator-uae.html">Emergency fund</a></li><li><a href="examples.html">Examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">UAE visa overstay fine and Golden Visa tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-renters-tools/">Dubai rent increase and renters tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-holidays-planner/">UAE public holidays 2027 and leave planner</a></li><li><a href="https://uaitoolsdaily.github.io/uae-finance-calculators/">UAE loan, credit card and debt calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-traffic-fines-guide/">UAE traffic fines, black points and Salik calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-zakat-gold-calculators/">UAE zakat, gold and savings calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-business-setup-costs/">UAE business setup cost estimator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-remittance-calculator/">UAE money transfer and exchange rate calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-ramadan-eid-hub/">UAE Ramadan, Eid dates and leave tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-tenancy-ejari-guide/">UAE tenancy notice, Ejari and moving-out tools</a></li><li><a href="https://uaitoolsdaily.github.io/uae-job-seeker-toolkit/">UAE job offer, notice period and salary tools</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Monthly Budget Planner · <a href="privacy.html">Privacy</a> · Planning estimates.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var e=parseFloat(f.exp.value),p=parseFloat(f.pct.value);
+if(!(e>0)||isNaN(p)||p<0||p>=100)return fail("Enter monthly expenses and a savings percentage under 100.");
+var need=e/(1-p/100);show('<div>Take-home pay needed</div><div class="big">'+money(need)+'</div><table><tr><td>Of which savings</td><td>'+money(need-e)+'</td></tr><tr><td>Per year</td><td>'+money(need*12)+'</td></tr></table>');
+});
+})();
+</script>
+</body>
+</html>
